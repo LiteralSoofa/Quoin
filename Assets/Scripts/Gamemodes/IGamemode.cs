@@ -8,8 +8,6 @@ namespace Gamemodes
 {
     public interface IGamemode
     {
-        public IDeck Deck { get; }
-        public IHand Hand { get; }
         public System.Random Random { get; }
     }
 }
