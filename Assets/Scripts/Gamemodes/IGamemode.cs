@@ -8,6 +8,6 @@ namespace Gamemodes
 {
     public interface IGamemode
     {
-        public System.Random Random { get; }
+        public System.Random RNG { get; }
     }
 }

@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace Scriptables
 {
-    [CreateAssetMenu(fileName = "CardSpriteDB", menuName = "Cards/SpriteDB")]
+    [CreateAssetMenu(fileName = "CardSpriteDB", menuName = "Scriptables/CardSpriteDB")]
     public class CardSpriteDB : ScriptableObject
     {
         [SerializeField] public Dictionary<CardType, Dictionary<int, Sprite>> sprites;

@@ -7,5 +7,6 @@ namespace Decks
     {
         public List<ICard> DrawCard(int number);
         public void Shuffle(System.Random random);
+        
     }
 }
