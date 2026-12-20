@@ -10,7 +10,7 @@ namespace Scriptables
     {
         [SerializeField] public Dictionary<CardType, Dictionary<int, Sprite>> sprites;
 
-        public Sprite GetSprite(ICard card)
+        public Sprite GetSprite(Card card)
         {
             return sprites[card.Type][card.Value];
         }

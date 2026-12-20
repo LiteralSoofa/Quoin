@@ -14,7 +14,7 @@ namespace Hands
         
         public event Action<int> ValueChanged;
         
-        private readonly List<ICard> cards = new();
+        public readonly List<Card> cards = new();
         public Random RNG { get; set; }
 
         private void Awake()
@@ -25,27 +25,56 @@ namespace Hands
         public int CalculateValue()
         {
             int value = 0;
-
-            foreach (ICard card in cards)
+            int aceNum = 0;
+            
+            foreach (Card card in cards)
             {
+                if (!card.IsShown) continue;
+                
+                
+                if (card.IsFaceCard)
+                {
+                    value += 10;
+                    continue;
+                }
+
+                if (card.Value == 1)
+                {
+                    aceNum++;
+                    continue;
+                }
+                
                 value += card.Value;
+            }
+
+            if (aceNum != 0)
+            {
+                int remaining = 21 - value;
+
+                if (remaining >= 10 + aceNum)
+                {
+                    value += 10 + aceNum;
+                }
+                else
+                {
+                    value += aceNum;
+                }
             }
 
             return value;
         }
 
-        public IEnumerator AddCard(ICard card)
+        public IEnumerator AddCard(Card card)
         {
             cards.Add(card);
+            card.Flipped += OnCardFlipped;
+            card.transform.SetParent(transform, true);
             
-            MonoBehaviour cardObj = (MonoBehaviour)card;
-            cardObj.transform.SetParent(transform, true);
-            
-            Vector3 start = cardObj.transform.localPosition;
+            Vector3 start = card.transform.localPosition;
             start.z = transform.position.z;
-            cardObj.transform.localPosition = start;
+            card.transform.localPosition = start;
             
-            Vector3 newLocation = Vector3.right * (cards.Count - 1) * 1.1f;
+            Vector3 newLocation = Vector3.right * ((cards.Count - 1) * 1.1f);
             float elapsed = 0;
 
             while (elapsed < MOVE_DURATION)
@@ -55,11 +84,17 @@ namespace Hands
                 float t = elapsed / MOVE_DURATION;
                 t = Mathf.SmoothStep(0f, 1f, t);
 
-                cardObj.transform.localPosition = Vector3.Lerp(start, newLocation, t);
+                card.transform.localPosition = Vector3.Lerp(start, newLocation, t);
                 yield return null;
             }
             
-            card.Show();
+            int value = CalculateValue();
+            textMesh.text = $"Hand: {value}";
+            ValueChanged?.Invoke(value);
+        }
+
+        private void OnCardFlipped(bool flip)
+        {
             int value = CalculateValue();
             textMesh.text = $"Hand: {value}";
             ValueChanged?.Invoke(value);

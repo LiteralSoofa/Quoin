@@ -7,6 +7,8 @@ namespace Enums
         Diamond,
         Club,
         Spade,
-        All
+        All,
+        Black,
+        Red,
     }
 }

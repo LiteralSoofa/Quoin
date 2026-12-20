@@ -14,7 +14,7 @@ namespace Decks
     public class BlackjackDeck : MonoBehaviour, IDeck, IInteractable
     {
         [SerializeField] private DeckCardTypes cardTypes;
-        private readonly List<ICard> cards = new();
+        private readonly List<Card> cards = new();
         public Random RNG { get; set; }
         public BlackjackGamemode Gamemode { get; set; }
         
@@ -24,30 +24,31 @@ namespace Decks
             {
                 GameObject cardPrefab = cardTypes.cardPrefabs[RNG.Next(cardTypes.cardPrefabs.Count)];
                 GameObject cardObj = Instantiate(cardPrefab, transform);
-                ICard card = cardObj.GetComponent<ICard>();
+                Card card = cardObj.GetComponent<Card>();
                 card.Type = (CardType)RNG.Next(1, 5);
                 card.Value = RNG.Next(1, 14);
+                card.IsFaceCard = card.Value >= 10;
+                
                 AddCard(card);
             }
         }
 
 
-        public void AddCard(ICard card)
+        public void AddCard(Card card)
         {
             cards.Add(card);
-            MonoBehaviour cardObj = (MonoBehaviour)card;
-            cardObj.transform.SetParent(transform);
-            cardObj.transform.localPosition = Vector3.right * cards.Count * .1f;
-            cardObj.transform.localRotation = Quaternion.identity;
+            card.transform.SetParent(transform);
+            card.transform.localPosition = Vector3.right * cards.Count * .1f;
+            card.transform.localRotation = Quaternion.identity;
             card.IsPickable = false;
-            card.Hide();
+            card.Flip(false);
         }
         
-        public List<ICard> DrawCard(int number)
+        public List<Card> DrawCard(int number)
         {
             if (number <= 0 || number > cards.Count) return null;
 
-            List<ICard> result = new();
+            List<Card> result = new();
 
             for (int i = 0; i < number; i++)
             {
@@ -70,7 +71,7 @@ namespace Decks
 
         public void Interact()
         {
-            Gamemode.DrawCard();
+            Gamemode.DrawCardForPlayer();
         }
     }
 }

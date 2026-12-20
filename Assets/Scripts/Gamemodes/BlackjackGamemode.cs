@@ -29,7 +29,10 @@ namespace Gamemodes
 
         private void Start()
         {
-            DrawCard();
+            DrawCardForPlayer();
+            DrawCardForDealer(false);
+            DrawCardForPlayer();
+            DrawCardForDealer(true);
         }
         
         
@@ -46,37 +49,73 @@ namespace Gamemodes
             }
         }
 
-        public void DrawCard()
+        public void DrawCardForDealer(bool show)
         {
-            StartCoroutine(DrawCardRoutine());
+            StartCoroutine(DrawCardForDealerRoutine(show));
         }
 
-        private IEnumerator DrawCardRoutine()
+        private IEnumerator DrawCardForDealerRoutine(bool show)
         {
             switch (State)
             {
                 case GameState.End:
                     yield break;
                 case GameState.Drawing:
-                    yield return null;
+                    while (State == GameState.Drawing)
+                    {
+                        yield return null;
+                    }
                     break;
             }
 
-            var cards = deck.DrawCard(2);
+            var cards = deck.DrawCard(1);
+            if (cards == null) yield break;
+
+            State = GameState.Drawing;
+            yield return dealerHand.AddCard(cards[0]);
+            dealerHand.cards[^1]?.Flip(show);
+
+            
+            if (State != GameState.End)
+            {
+                State = GameState.None;
+            }
+        }
+
+        public void DrawCardForPlayer()
+        {
+            StartCoroutine(DrawCardForPlayerRoutine());
+        }
+        
+        private IEnumerator DrawCardForPlayerRoutine()
+        {
+            switch (State)
+            {
+                case GameState.End:
+                    yield break;
+                case GameState.Drawing:
+                    while (State == GameState.Drawing)
+                    {
+                        yield return null;
+                    }
+                    break;
+            }
+
+            var cards = deck.DrawCard(1);
             if (cards == null) yield break;
 
             State = GameState.Drawing;
             
             yield return hand.AddCard(cards[0]);
-            yield return dealerHand.AddCard(cards[1]);
-
+            print(hand.cards.Count);
+            hand.cards[^1]?.Flip(true);
+            
             if (State != GameState.End)
             {
                 State = GameState.None;
             }
         }
         
-
         public void EndGame()
         {
             bool won = hand.CalculateValue() <= 21;
