@@ -9,14 +9,28 @@ namespace Gamemodes
 {
     public class BlackjackGamemode : MonoBehaviour, IGamemode
     {
+        #region Serialized Fields
+
         [SerializeField] public BlackjackDeck deck;
         [SerializeField] public BlackjackHand hand;
         [SerializeField] public BlackjackHand dealerHand;
+
+        #endregion
+
+        #region Properties
         
-        public UnityEvent<bool> GameEnded;
         public GameState State { get; private set; } = GameState.None;
         public System.Random RNG { get; } = new System.Random();
+        
+        #endregion
+        
+        #region Events
+        
+        public UnityEvent<bool> GameEnded;
 
+        #endregion
+        
+        
         private void Awake()
         {
             deck.RNG = RNG;
@@ -29,10 +43,10 @@ namespace Gamemodes
 
         private void Start()
         {
-            DrawCardForPlayer();
-            DrawCardForDealer(false);
-            DrawCardForPlayer();
-            DrawCardForDealer(true);
+            DrawCard(hand, true);
+            DrawCard(dealerHand, false);
+            DrawCard(hand, true);
+            DrawCard(dealerHand,true);
         }
         
         
@@ -49,45 +63,33 @@ namespace Gamemodes
             }
         }
 
-        public void DrawCardForDealer(bool show)
+        public void Hit()
         {
-            StartCoroutine(DrawCardForDealerRoutine(show));
-        }
-
-        private IEnumerator DrawCardForDealerRoutine(bool show)
-        {
-            switch (State)
-            {
-                case GameState.End:
-                    yield break;
-                case GameState.Drawing:
-                    while (State == GameState.Drawing)
-                    {
-                        yield return null;
-                    }
-                    break;
-            }
-
-            var cards = deck.DrawCard(1);
-            if (cards == null) yield break;
-
-            State = GameState.Drawing;
-            yield return dealerHand.AddCard(cards[0]);
-            dealerHand.cards[^1]?.Flip(show);
-
+            if (State != GameState.None) return;
             
-            if (State != GameState.End)
-            {
-                State = GameState.None;
-            }
+            DrawCard(hand, true);
         }
 
-        public void DrawCardForPlayer()
+        public void Stand()
         {
-            StartCoroutine(DrawCardForPlayerRoutine());
+            // Flip hidden dealer card
+            dealerHand.cards[0].Flip(true);
+            
+            // Dealer hits till 17 or greater
+            while (dealerHand.CalculateValue() < 17)
+            {
+                if (State != GameState.None) return;
+            
+                DrawCard(dealerHand, true);
+            }
         }
         
-        private IEnumerator DrawCardForPlayerRoutine()
+        public void DrawCard(BlackjackHand trtHand, bool showCard)
+        {
+            StartCoroutine(DrawCardRoutine(trtHand, showCard));
+        }
+
+        private IEnumerator DrawCardRoutine(BlackjackHand trtHand, bool showCard)
         {
             switch (State)
             {
@@ -105,16 +107,16 @@ namespace Gamemodes
             if (cards == null) yield break;
 
             State = GameState.Drawing;
-            
-            yield return hand.AddCard(cards[0]);
-            print(hand.cards.Count);
-            hand.cards[^1]?.Flip(true);
+            yield return trtHand.AddCard(cards[0]);
+            trtHand.cards[^1]?.Flip(showCard);
+
             
             if (State != GameState.End)
             {
                 State = GameState.None;
             }
         }
+        
         
         public void EndGame()
         {

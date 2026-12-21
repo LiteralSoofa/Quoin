@@ -1,9 +1,8 @@
-using System;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
 
-namespace Utils
+namespace Animations
 {
     public class FloatAnimation : MonoBehaviour
     {

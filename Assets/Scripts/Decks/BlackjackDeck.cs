@@ -1,10 +1,8 @@
-using System;
 using System.Collections.Generic;
 using Cards;
 using Enums;
 using Gamemodes;
 using Scriptables;
-using Unity.VisualScripting;
 using UnityEngine;
 using Utils;
 using Random = System.Random;
@@ -13,10 +11,15 @@ namespace Decks
 {
     public class BlackjackDeck : MonoBehaviour, IDeck, IInteractable
     {
-        [SerializeField] private DeckCardTypes cardTypes;
         private readonly List<Card> cards = new();
+        
+        
+        [SerializeField] private DeckCardTypes cardTypes;
+        
+        
         public Random RNG { get; set; }
         public BlackjackGamemode Gamemode { get; set; }
+        
         
         private void Awake()
         {
@@ -71,7 +74,7 @@ namespace Decks
 
         public void Interact()
         {
-            Gamemode.DrawCardForPlayer();
+            Gamemode.Hit();
         }
     }
 }
