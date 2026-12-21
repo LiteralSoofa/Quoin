@@ -3,12 +3,19 @@ using UnityEngine;
 using Decks;
 using Enums;
 using Hands;
+using UI;
 using UnityEngine.Events;
 
 namespace Gamemodes
 {
     public class BlackjackGamemode : MonoBehaviour, IGamemode
     {
+        #region Constants
+
+        private const float ENDGAME_DURATION = 4f;
+
+        #endregion
+        
         #region Serialized Fields
 
         [SerializeField] public BlackjackDeck deck;
@@ -25,8 +32,9 @@ namespace Gamemodes
         #endregion
         
         #region Events
-        
-        public UnityEvent<bool> GameEnded;
+
+        public UnityEvent<EndType> GameEnding;
+        public UnityEvent<EndType> GameEnded;
 
         #endregion
         
@@ -39,6 +47,13 @@ namespace Gamemodes
 
             hand.ValueChanged += OnPlayerValueChanged;
             dealerHand.ValueChanged += OnDealerValueChanged;
+
+            deck.DeckEmptied += OnDeckEmptied;
+        }
+
+        private void OnDeckEmptied()
+        {
+            EndGame();
         }
 
         private void Start()
@@ -70,23 +85,30 @@ namespace Gamemodes
             DrawCard(hand, true);
         }
 
+
         public void Stand()
         {
+            StartCoroutine(StandRoutine());
+        }
+        
+        
+        public IEnumerator StandRoutine()
+        {
             // Flip hidden dealer card
-            dealerHand.cards[0].Flip(true);
+            yield return dealerHand.cards[0].Flip(true);
             
             // Dealer hits till 17 or greater
             while (dealerHand.CalculateValue() < 17)
             {
-                if (State != GameState.None) return;
-            
-                DrawCard(dealerHand, true);
+                yield return DrawCard(dealerHand, true);
             }
+            
+            EndGame();
         }
         
-        public void DrawCard(BlackjackHand trtHand, bool showCard)
+        public Coroutine DrawCard(BlackjackHand trtHand, bool showCard)
         {
-            StartCoroutine(DrawCardRoutine(trtHand, showCard));
+            return StartCoroutine(DrawCardRoutine(trtHand, showCard));
         }
 
         private IEnumerator DrawCardRoutine(BlackjackHand trtHand, bool showCard)
@@ -108,7 +130,7 @@ namespace Gamemodes
 
             State = GameState.Drawing;
             yield return trtHand.AddCard(cards[0]);
-            trtHand.cards[^1]?.Flip(showCard);
+            yield return trtHand.cards[^1]?.Flip(showCard);
 
             
             if (State != GameState.End)
@@ -120,9 +142,45 @@ namespace Gamemodes
         
         public void EndGame()
         {
-            bool won = hand.CalculateValue() <= 21;
+            StartCoroutine(EndGameRoutine());
+        }
+
+        private IEnumerator EndGameRoutine()
+        {
             State = GameState.End;
-            GameEnded?.Invoke(won);
+            
+            EndType ending;
+            int playerScore = hand.CalculateValue();
+            int dealerScore = dealerHand.CalculateValue();
+            
+
+            if (playerScore <= 21)
+            {
+                if (playerScore == dealerScore)
+                {
+                    ScreenMessageManager.PushMessage("TIE!", 3);
+                    ending =  EndType.Tie;
+                }
+                else if (playerScore > dealerScore)
+                {
+                    ScreenMessageManager.PushMessage("YOU WON!!", 3);
+                    ending = EndType.Win;
+                }
+                else
+                {
+                    ScreenMessageManager.PushMessage("BUSTED!", 3);
+                    ending = EndType.Lose;
+                }
+            }
+            else
+            {
+                ScreenMessageManager.PushMessage("BUSTED!", 3);
+                ending = EndType.Lose;    
+            }
+            
+            GameEnding?.Invoke(ending);
+            yield return new WaitForSeconds(ENDGAME_DURATION);
+            GameEnded?.Invoke(ending);
         }
     }
 }

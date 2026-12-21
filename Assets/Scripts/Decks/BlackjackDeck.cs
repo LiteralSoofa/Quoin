@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Cards;
 using Enums;
@@ -19,6 +20,9 @@ namespace Decks
         
         public Random RNG { get; set; }
         public BlackjackGamemode Gamemode { get; set; }
+
+
+        public event Action DeckEmptied;
         
         
         private void Awake()
@@ -60,6 +64,8 @@ namespace Decks
                 cards.RemoveAt(cards.Count - 1);
             }
 
+            if (cards.Count == 0) DeckEmptied?.Invoke();
+            
             return result;
         }
 

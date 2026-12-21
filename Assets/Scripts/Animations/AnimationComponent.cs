@@ -5,11 +5,11 @@ namespace Animations
 {
     public abstract class AnimationComponent : MonoBehaviour
     {
-        public void Play(float duration)
+        public Coroutine Play(float duration)
         {
-            StartCoroutine(Animation_Implementation(duration));
+            return StartCoroutine(Animation_Implementation(duration));
         }
-
+        
         protected abstract IEnumerator Animation_Implementation(float duration);
     }
 }

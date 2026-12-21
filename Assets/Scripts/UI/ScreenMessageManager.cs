@@ -19,7 +19,7 @@ namespace UI
             instance = this;
         }
 
-        public static void PushMessage(string message)
+        public static void PushMessage(string message, float duration)
         {
             ScreenMessageController msgController = null;
             
@@ -39,6 +39,7 @@ namespace UI
                 instance.messageList.Add(msgController);
             }
 
+            msgController.Duration = duration;
             msgController.Text = message;
             msgController.Show();
         }

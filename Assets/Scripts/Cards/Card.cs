@@ -72,9 +72,9 @@ namespace Cards
         #endregion
         
         
-        public virtual void Flip(bool show)
+        public virtual Coroutine Flip(bool show)
         {
-            StartCoroutine(FlipRoutine(show));
+            return StartCoroutine(FlipRoutine(show));
         }
 
         private IEnumerator FlipRoutine(bool show)
