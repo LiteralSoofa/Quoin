@@ -45,7 +45,7 @@ namespace Decks
         {
             cards.Add(card);
             card.transform.SetParent(transform);
-            card.transform.localPosition = Vector3.right * cards.Count * .1f;
+            card.transform.localPosition = Vector3.right * cards.Count * .02f;
             card.transform.localRotation = Quaternion.identity;
             card.IsPickable = false;
             card.Flip(false);

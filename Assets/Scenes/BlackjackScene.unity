@@ -926,6 +926,51 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1325117450
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1325117451}
+  - component: {fileID: 1325117452}
+  m_Layer: 0
+  m_Name: CursorManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1325117451
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1325117450}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 3.32325, y: -3.63181, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1325117452
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1325117450}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed314eea1e394aa0af267faf2bae705d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Utils.CursorManager
+  cursorTexture: {fileID: 2800000, guid: 424152a81eb717f6c925ce9e576537e4, type: 3}
 --- !u!1 &1922963910
 GameObject:
   m_ObjectHideFlags: 0
@@ -980,7 +1025,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 77476822432301133, guid: 9f089506b50ad944a9eb5b0f1d7c2000, type: 3}
       propertyPath: onPressed.m_PersistentCalls.m_Calls.Array.size
-      value: 3
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 77476822432301133, guid: 9f089506b50ad944a9eb5b0f1d7c2000, type: 3}
       propertyPath: onPressed.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
@@ -1001,7 +1046,7 @@ PrefabInstance:
     - target: {fileID: 77476822432301133, guid: 9f089506b50ad944a9eb5b0f1d7c2000, type: 3}
       propertyPath: onPressed.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
-      objectReference: {fileID: 929813449}
+      objectReference: {fileID: 52253982}
     - target: {fileID: 77476822432301133, guid: 9f089506b50ad944a9eb5b0f1d7c2000, type: 3}
       propertyPath: onPressed.m_PersistentCalls.m_Calls.Array.data[2].m_Target
       value: 
@@ -1041,6 +1086,10 @@ PrefabInstance:
     - target: {fileID: 77476822432301133, guid: 9f089506b50ad944a9eb5b0f1d7c2000, type: 3}
       propertyPath: onPressed.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
       value: UI.PhysicalButton, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 77476822432301133, guid: 9f089506b50ad944a9eb5b0f1d7c2000, type: 3}
+      propertyPath: onPressed.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_BoolArgument
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 77476822432301133, guid: 9f089506b50ad944a9eb5b0f1d7c2000, type: 3}
       propertyPath: onPressed.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -1750,7 +1799,13 @@ PrefabInstance:
     - {fileID: 1643399523949426577, guid: 9da45e03cc53eea7d813218ddadf564b, type: 3}
     - {fileID: 7937215977584687301, guid: 9da45e03cc53eea7d813218ddadf564b, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1450421719567909640, guid: 9da45e03cc53eea7d813218ddadf564b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 3066722392825977626, guid: 9da45e03cc53eea7d813218ddadf564b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 9da45e03cc53eea7d813218ddadf564b, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
@@ -1762,6 +1817,7 @@ SceneRoots:
   - {fileID: 2126085868}
   - {fileID: 839253018}
   - {fileID: 1922963912}
+  - {fileID: 1325117451}
   - {fileID: 663471820}
   - {fileID: 1261326213}
   - {fileID: 923445910}

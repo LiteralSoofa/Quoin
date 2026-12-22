@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using Cards;
+using TMPro;
 using UnityEngine;
 using Random = System.Random;
 
@@ -10,7 +11,7 @@ namespace Hands
     public class BlackjackHand : MonoBehaviour, IHand
     {
         private const float MOVE_DURATION = .5f;
-        [SerializeField] private TextMesh textMesh;
+        [SerializeField] private TextMeshPro textMesh;
         
         public event Action<int> ValueChanged;
         

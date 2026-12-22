@@ -154,7 +154,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  - {fileID: -2246636474186744884, guid: 854162145f625f55b9500ea09decf20d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -198,10 +198,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: tests
+  m_text: hellow world
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 854162145f625f55b9500ea09decf20d, type: 2}
+  m_sharedMaterial: {fileID: -2246636474186744884, guid: 854162145f625f55b9500ea09decf20d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -320,6 +320,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6fd3e678428a46d6bcdaececd5bf7fcf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UI.PhysicalButton
+  isActive: 1
+  onPressed:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!70 &7102329696583256939
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
