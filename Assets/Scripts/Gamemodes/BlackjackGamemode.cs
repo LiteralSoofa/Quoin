@@ -33,7 +33,7 @@ namespace Gamemodes
         
         #region Events
 
-        public UnityEvent<EndType> GameEnding;
+        public UnityEvent GameEnding;
         public UnityEvent<EndType> GameEnded;
 
         #endregion
@@ -58,16 +58,24 @@ namespace Gamemodes
 
         private void Start()
         {
-            DrawCard(hand, true);
-            DrawCard(dealerHand, false);
-            DrawCard(hand, true);
-            DrawCard(dealerHand,true);
+            StartCoroutine(StartRoutine());
+        }
+
+        private IEnumerator StartRoutine()
+        {
+            State = GameState.Starting;
+            
+            yield return DrawCard(hand, true);
+            yield return DrawCard(dealerHand, false);
+            yield return DrawCard(hand, true);
+            yield return DrawCard(dealerHand,true);
+            
+            State = GameState.None;
         }
         
         
         private void OnDealerValueChanged(int obj)
         {
-            
         }
 
         private void OnPlayerValueChanged(int value)
@@ -81,19 +89,24 @@ namespace Gamemodes
         public void Hit()
         {
             if (State != GameState.None) return;
-            
             DrawCard(hand, true);
         }
 
 
         public void Stand()
         {
+            if (State != GameState.None) return;
             StartCoroutine(StandRoutine());
         }
         
         
         public IEnumerator StandRoutine()
         {
+            if (State != GameState.None) yield break;
+            
+            State = GameState.Ending;
+            GameEnding?.Invoke();
+            
             // Flip hidden dealer card
             yield return dealerHand.cards[0].Flip(true);
             
@@ -115,6 +128,13 @@ namespace Gamemodes
         {
             switch (State)
             {
+                case GameState.Starting:
+                    break;
+                case GameState.Ending:
+                    break;
+                case GameState.None:
+                    State = GameState.Drawing;
+                    break;
                 case GameState.End:
                     yield break;
                 case GameState.Drawing:
@@ -126,16 +146,32 @@ namespace Gamemodes
             }
 
             var cards = deck.DrawCard(1);
-            if (cards == null) yield break;
+            if (cards == null)
+            {
+                State = GameState.None;
+                yield break;
+            }
 
-            State = GameState.Drawing;
             yield return trtHand.AddCard(cards[0]);
             yield return trtHand.cards[^1]?.Flip(showCard);
 
             
-            if (State != GameState.End)
+            switch (State)
             {
-                State = GameState.None;
+                case GameState.Starting:
+                    State = GameState.Starting;
+                    break;
+                case GameState.Ending:
+                    State = GameState.Ending;
+                    break;
+                case GameState.None:
+                    State = GameState.None;
+                    break;
+                case GameState.End:
+                    yield break;
+                case GameState.Drawing:
+                    State = GameState.None;
+                    break;
             }
         }
         
@@ -152,33 +188,34 @@ namespace Gamemodes
             EndType ending;
             int playerScore = hand.CalculateValue();
             int dealerScore = dealerHand.CalculateValue();
-            
 
-            if (playerScore <= 21)
+
+            if (playerScore > 21)
             {
-                if (playerScore == dealerScore)
-                {
-                    ScreenMessageManager.PushMessage("TIE!", 3);
-                    ending =  EndType.Tie;
-                }
-                else if (playerScore > dealerScore)
-                {
-                    ScreenMessageManager.PushMessage("YOU WON!!", 3);
-                    ending = EndType.Win;
-                }
-                else
-                {
-                    ScreenMessageManager.PushMessage("BUSTED!", 3);
-                    ending = EndType.Lose;
-                }
+                ScreenMessageManager.PushMessage("BUSTED!", 3);
+                ending = EndType.Lose;
+            }
+            else if (dealerScore > 21)
+            {
+                ScreenMessageManager.PushMessage("YOU WON!!", 3);
+                ending = EndType.Win;
+            }
+            else if (playerScore > dealerScore)
+            {
+                ScreenMessageManager.PushMessage("YOU WON!!", 3);
+                ending = EndType.Win;
+            }
+            else if (playerScore < dealerScore)
+            {
+                ScreenMessageManager.PushMessage("BUSTED!", 3);
+                ending = EndType.Lose;
             }
             else
             {
-                ScreenMessageManager.PushMessage("BUSTED!", 3);
-                ending = EndType.Lose;    
+                ScreenMessageManager.PushMessage("TIE!", 3);
+                ending =  EndType.Tie;
             }
             
-            GameEnding?.Invoke(ending);
             yield return new WaitForSeconds(ENDGAME_DURATION);
             GameEnded?.Invoke(ending);
         }

@@ -175,7 +175,7 @@ Transform:
   m_GameObject: {fileID: 3966567032582351120}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.43, y: 3.58, z: -2}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -287,12 +287,12 @@ TextMesh:
   m_GameObject: {fileID: 4115391193239614910}
   m_Text: 'Hand: 21'
   m_OffsetZ: 0
-  m_CharacterSize: 0.8
+  m_CharacterSize: 0.25
   m_LineSpacing: 1
   m_Anchor: 0
   m_Alignment: 0
   m_TabSize: 4
-  m_FontSize: 24
+  m_FontSize: 16
   m_FontStyle: 0
   m_RichText: 1
   m_Font: {fileID: 0}
@@ -348,6 +348,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Gamemodes.BlackjackGamemode
   deck: {fileID: 176517660956305340}
   hand: {fileID: 964485184779663329}
+  dealerHand: {fileID: 0}
+  GameEnding:
+    m_PersistentCalls:
+      m_Calls: []
   GameEnded:
     m_PersistentCalls:
       m_Calls: []

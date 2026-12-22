@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8992665147175429981}
   - component: {fileID: 7961168656662055902}
   m_Layer: 0
-  m_Name: GameObject
+  m_Name: CardBack
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -105,6 +105,7 @@ GameObject:
   - component: {fileID: 651664242921982072}
   - component: {fileID: 3435431374354045536}
   - component: {fileID: 7623702914653014647}
+  - component: {fileID: 247808995678935061}
   m_Layer: 0
   m_Name: StandardCard
   m_TagString: Untagged
@@ -261,3 +262,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e6a27eb49db49dcb3ae0c8ac9a87ad4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Utils.FloatAnimation
+--- !u!114 &247808995678935061
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5965233921092326523}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67af08db78bc404d90d72d62aa4629bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Utils.SpriteShadowCaster
+  shadowMaterial: {fileID: 2100000, guid: 9596ae5b1dedf9adcbea97c25477e661, type: 2}
