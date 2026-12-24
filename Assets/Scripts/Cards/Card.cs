@@ -1,8 +1,11 @@
 using System;
 using System.Collections;
+using CardActions;
 using Enums;
+using Gamemodes;
 using Scriptables;
 using UnityEngine;
+using Utils;
 
 namespace Cards
 {
@@ -27,6 +30,9 @@ namespace Cards
         [SerializeField] protected CardSpriteDB spriteDB;
         [SerializeField] protected SpriteRenderer spriteRenderer;
         [SerializeField] protected Collider2D collider;
+
+
+        [SerializeField] public ActionGroup blackjackActions;
         
         #endregion
         
@@ -70,7 +76,6 @@ namespace Cards
         public event Action<bool> Flipped;
 
         #endregion
-        
         
         public virtual Coroutine Flip(bool show)
         {

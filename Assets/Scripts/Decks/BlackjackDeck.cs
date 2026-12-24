@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using CardActions.Blackjack;
 using Cards;
 using Enums;
 using Gamemodes;
@@ -12,7 +13,7 @@ namespace Decks
 {
     public class BlackjackDeck : MonoBehaviour, IDeck, IInteractable
     {
-        private readonly List<Card> cards = new();
+        public readonly List<Card> cards = new();
         
         
         [SerializeField] private DeckCardTypes cardTypes;
@@ -20,7 +21,7 @@ namespace Decks
         
         public Random RNG { get; set; }
         public BlackjackGamemode Gamemode { get; set; }
-
+        public int Count => cards.Count;
 
         public event Action DeckEmptied;
         
@@ -45,7 +46,7 @@ namespace Decks
         {
             cards.Add(card);
             card.transform.SetParent(transform);
-            card.transform.localPosition = Vector3.right * cards.Count * .02f;
+            card.transform.localPosition = Vector3.right * cards.Count * .01f;
             card.transform.localRotation = Quaternion.identity;
             card.IsPickable = false;
             card.Flip(false);
@@ -81,6 +82,15 @@ namespace Decks
         public void Interact()
         {
             Gamemode.Hit();
+        }
+        
+        public void DeleteCardAt(int index)
+        {
+            if (index < 0 || index >= cards.Count) return;
+            
+            Card card = cards[index];
+            Destroy(card.gameObject);
+            cards.RemoveAt(index);
         }
     }
 }

@@ -1,4 +1,6 @@
+using System;
 using System.Collections;
+using Cards;
 using UnityEngine;
 using Decks;
 using Enums;
@@ -35,18 +37,17 @@ namespace Gamemodes
 
         public UnityEvent GameEnding;
         public UnityEvent<EndType> GameEnded;
-
+        public event Action<IGamemode> RoundStarted;
+        public event Action<IGamemode> RoundEnded;
+        
         #endregion
-        
-        
+
+
         private void Awake()
         {
             deck.RNG = RNG;
             deck.Gamemode = this;
             hand.RNG = RNG;
-
-            hand.ValueChanged += OnPlayerValueChanged;
-            dealerHand.ValueChanged += OnDealerValueChanged;
 
             deck.DeckEmptied += OnDeckEmptied;
         }
@@ -60,45 +61,18 @@ namespace Gamemodes
         {
             StartCoroutine(StartRoutine());
         }
-
-        private IEnumerator StartRoutine()
-        {
-            State = GameState.Starting;
-            
-            yield return DrawCard(hand, true);
-            yield return DrawCard(dealerHand, false);
-            yield return DrawCard(hand, true);
-            yield return DrawCard(dealerHand,true);
-            
-            State = GameState.None;
-        }
         
-        
-        private void OnDealerValueChanged(int obj)
-        {
-        }
-
-        private void OnPlayerValueChanged(int value)
-        {
-            if (value > 21)
-            {
-                EndGame();
-            }
-        }
-
         public void Hit()
         {
             if (State != GameState.None) return;
             DrawCard(hand, true);
         }
-
-
+        
         public void Stand()
         {
             if (State != GameState.None) return;
             StartCoroutine(StandRoutine());
         }
-        
         
         public IEnumerator StandRoutine()
         {
@@ -123,7 +97,24 @@ namespace Gamemodes
         {
             return StartCoroutine(DrawCardRoutine(trtHand, showCard));
         }
-
+        
+        public void EndGame()
+        {
+            StartCoroutine(EndGameRoutine());
+        }
+        
+        private IEnumerator StartRoutine()
+        {
+            State = GameState.Starting;
+            
+            yield return DrawCard(hand, true);
+            yield return DrawCard(dealerHand, false);
+            yield return DrawCard(hand, true);
+            yield return DrawCard(dealerHand,true);
+            
+            State = GameState.None;
+        }
+        
         private IEnumerator DrawCardRoutine(BlackjackHand trtHand, bool showCard)
         {
             switch (State)
@@ -133,6 +124,7 @@ namespace Gamemodes
                 case GameState.Ending:
                     break;
                 case GameState.None:
+                    RoundEnded?.Invoke(this);
                     State = GameState.Drawing;
                     break;
                 case GameState.End:
@@ -149,6 +141,13 @@ namespace Gamemodes
             if (cards == null)
             {
                 State = GameState.None;
+                RoundStarted?.Invoke(this);
+
+                foreach (Card c in deck.cards)
+                {
+                    c.blackjackActions.RoundStartAction?.Invoke();
+                }
+                
                 yield break;
             }
 
@@ -166,19 +165,32 @@ namespace Gamemodes
                     break;
                 case GameState.None:
                     State = GameState.None;
+                    RoundStarted?.Invoke(this);
+                    foreach (Card c in deck.cards)
+                    {
+                        c.blackjackActions.RoundStartAction?.Invoke();
+                    }
                     break;
                 case GameState.End:
-                    yield break;
+                    State = GameState.End;
+                    break;
                 case GameState.Drawing:
                     State = GameState.None;
+                    foreach (Card c in deck.cards)
+                    {
+                        if (c.blackjackActions.RoundStartAction != null)
+                        {
+                            c.blackjackActions.RoundStartAction.Invoke();
+                            break;
+                        }
+                    }
                     break;
             }
-        }
-        
-        
-        public void EndGame()
-        {
-            StartCoroutine(EndGameRoutine());
+
+            if (hand.CalculateValue() > 21)
+            {
+                EndGame();
+            }
         }
 
         private IEnumerator EndGameRoutine()

@@ -13,8 +13,6 @@ namespace Hands
         private const float MOVE_DURATION = .5f;
         [SerializeField] private TextMeshPro textMesh;
         
-        public event Action<int> ValueChanged;
-        
         public readonly List<Card> cards = new();
         public Random RNG { get; set; }
 
@@ -91,14 +89,12 @@ namespace Hands
             
             int value = CalculateValue();
             textMesh.text = $"Hand: {value}";
-            ValueChanged?.Invoke(value);
         }
 
         private void OnCardFlipped(bool flip)
         {
             int value = CalculateValue();
             textMesh.text = $"Hand: {value}";
-            ValueChanged?.Invoke(value);
         }
     }
 }
