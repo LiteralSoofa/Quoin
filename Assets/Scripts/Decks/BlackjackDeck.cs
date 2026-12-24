@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using CardActions.Blackjack;
 using Cards;
 using Enums;
 using Gamemodes;
@@ -17,9 +16,9 @@ namespace Decks
         
         
         [SerializeField] private DeckCardTypes cardTypes;
-        
-        
-        public Random RNG { get; set; }
+
+
+        public Random RNG { get; set; } = new();
         public BlackjackGamemode Gamemode { get; set; }
         public int Count => cards.Count;
 
