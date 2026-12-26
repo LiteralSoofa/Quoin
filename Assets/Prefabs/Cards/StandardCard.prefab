@@ -201,16 +201,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b13cdf43fc040aa91a943a5de5a98d5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Cards.StandardCard
-  spriteDB: {fileID: 11400000, guid: a0d873d086d5a0452bd9826caaec3f2d, type: 2}
+  description: Just a standard deck card.
   spriteRenderer: {fileID: 3376397966511266787}
   collider: {fileID: 3435431374354045536}
-  Action_Blackjack_RoundStart: {fileID: 0}
-  Action_Blackjack_RoundEnd: {fileID: 0}
-  Action_Blackjack_Tick: {fileID: 0}
-  Action_Blackjack_ActionGroup:
-    Action_Blackjack_RoundStart: {fileID: 0}
-    Action_Blackjack_RoundEnd: {fileID: 0}
-    Action_Blackjack_Tick: {fileID: 0}
+  blackjackActions:
+    RoundStartAction: {fileID: 0}
+    RoundEndAction: {fileID: 0}
+    DrawAction: {fileID: 0}
+    TickAction: {fileID: 0}
+  spriteDB: {fileID: 11400000, guid: a0d873d086d5a0452bd9826caaec3f2d, type: 2}
 --- !u!61 &3435431374354045536
 BoxCollider2D:
   m_ObjectHideFlags: 0

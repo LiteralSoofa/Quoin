@@ -1,13 +1,36 @@
 using Enums;
+using Scriptables;
+using UnityEngine;
 
 namespace Cards
 {
     public class StandardCard : Card
     {
-        public StandardCard()
+        private int value = 1;
+        private CardType type =  CardType.Heart;
+        
+        
+        [SerializeField] protected CardSpriteDB spriteDB;
+
+        
+        public override int Value
         {
-            type = CardType.Heart;
-            value = 1;
+            get => value;
+            set
+            {
+                this.value = value;
+                spriteRenderer.sprite = spriteDB.GetSprite(this);
+            }
+        }
+
+        public override CardType Type
+        {
+            get => type;
+            set
+            {
+                this.type = value;
+                spriteRenderer.sprite = spriteDB.GetSprite(this);
+            }
         }
         
         private void Awake()

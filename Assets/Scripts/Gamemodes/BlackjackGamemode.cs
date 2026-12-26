@@ -18,6 +18,12 @@ namespace Gamemodes
 
         #endregion
         
+        #region Fields
+
+        private int targetScore = 21;
+        
+        #endregion
+        
         #region Serialized Fields
 
         [SerializeField] public BlackjackDeck deck;
@@ -29,26 +35,39 @@ namespace Gamemodes
         #region Properties
         
         public GameState State { get; private set; } = GameState.None;
-        public System.Random RNG { get; } = new System.Random();
+        public System.Random RNG { get; } = new();
+        
+        public int TargetScore {
+            get => targetScore;
+            set
+            {
+                targetScore = value;
+                TargetScoreChanged?.Invoke(value);
+            }
+        }
+        
+        public int DealerThreshold => TargetScore - 4;
         
         #endregion
         
         #region Events
-
-        public UnityEvent GameEnding;
-        public UnityEvent<EndType> GameEnded;
+        
         public event Action<IGamemode> RoundStarted;
         public event Action<IGamemode> RoundEnded;
+        public event Action<int> TargetScoreChanged;
+        
+        public UnityEvent GameEnding;
+        public UnityEvent<EndType> GameEnded;
         
         #endregion
 
 
         private void Awake()
         {
-            deck.RNG = RNG;
             deck.Gamemode = this;
-            hand.RNG = RNG;
-
+            hand.Gamemode = this;
+            dealerHand.Gamemode = this;
+            
             deck.DeckEmptied += OnDeckEmptied;
         }
 
@@ -85,7 +104,7 @@ namespace Gamemodes
             yield return dealerHand.cards[0].Flip(true);
             
             // Dealer hits till 17 or greater
-            while (dealerHand.CalculateValue() < 17)
+            while (dealerHand.CalculateValue() < DealerThreshold)
             {
                 yield return DrawCard(dealerHand, true);
             }
@@ -143,7 +162,7 @@ namespace Gamemodes
                 State = GameState.None;
                 RoundStarted?.Invoke(this);
 
-                foreach (Card c in deck.cards)
+                foreach (Card c in hand.cards)
                 {
                     c.blackjackActions.RoundStartAction?.Invoke();
                 }
@@ -153,7 +172,7 @@ namespace Gamemodes
 
             yield return trtHand.AddCard(cards[0]);
             yield return trtHand.cards[^1]?.Flip(showCard);
-
+            trtHand.cards[^1]?.blackjackActions.DrawAction?.Invoke();
             
             switch (State)
             {
@@ -166,7 +185,7 @@ namespace Gamemodes
                 case GameState.None:
                     State = GameState.None;
                     RoundStarted?.Invoke(this);
-                    foreach (Card c in deck.cards)
+                    foreach (Card c in hand.cards)
                     {
                         c.blackjackActions.RoundStartAction?.Invoke();
                     }
@@ -176,7 +195,7 @@ namespace Gamemodes
                     break;
                 case GameState.Drawing:
                     State = GameState.None;
-                    foreach (Card c in deck.cards)
+                    foreach (Card c in hand.cards)
                     {
                         if (c.blackjackActions.RoundStartAction != null)
                         {
@@ -187,7 +206,7 @@ namespace Gamemodes
                     break;
             }
 
-            if (hand.CalculateValue() > 21)
+            if (hand.CalculateValue() > TargetScore)
             {
                 EndGame();
             }
@@ -202,7 +221,7 @@ namespace Gamemodes
             int dealerScore = dealerHand.CalculateValue();
 
 
-            if (playerScore > 21)
+            if (playerScore > TargetScore)
             {
                 ScreenMessageManager.PushMessage("BUSTED!", 3);
                 ending = EndType.Lose;

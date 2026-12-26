@@ -1,9 +1,8 @@
 using System;
 using System.Collections;
-using CardActions;
+using CardActions.Blackjack;
 using Enums;
 using Gamemodes;
-using Scriptables;
 using UnityEngine;
 using Utils;
 
@@ -19,43 +18,28 @@ namespace Cards
         
         #region Fields
         
-        protected int value = 1;
-        protected CardType type = CardType.None;
         protected bool isPickable = true;
         
         #endregion
         
         #region Serialized Fields
         
-        [SerializeField] protected CardSpriteDB spriteDB;
+        [SerializeField] private string description;
+        
         [SerializeField] protected SpriteRenderer spriteRenderer;
         [SerializeField] protected Collider2D collider;
 
-
-        [SerializeField] public ActionGroup blackjackActions;
+        [Header("Actions")]
+        [SerializeField] public ActionGroup<BlackjackAction> blackjackActions;
         
         #endregion
         
         #region Properties
         
-        public virtual int Value
-        {
-            get => value;
-            set
-            {
-                this.value = value;
-                spriteRenderer.sprite = spriteDB.GetSprite(this);
-            }
-        }
-        
-        public virtual CardType Type { get => type;
-            set
-            {
-                type = value;
-                spriteRenderer.sprite = spriteDB.GetSprite(this);
-            }
-        }
-        
+        public virtual int Value { get; set; }
+
+        public virtual CardType Type { get; set; }
+
         public virtual bool IsPickable
         {
             get => isPickable;
@@ -68,6 +52,7 @@ namespace Cards
         
         public virtual bool IsFaceCard { get; set; }
         public virtual bool IsShown { get; set; }
+        public virtual string Description => description;
         
         #endregion
 
@@ -76,6 +61,19 @@ namespace Cards
         public event Action<bool> Flipped;
 
         #endregion
+
+        public void SetupCardActions(IGamemode gamemode)
+        {
+            switch (gamemode)
+            {
+                case BlackjackGamemode bj:
+                    blackjackActions.RoundStartAction?.SetGamemode(bj);
+                    blackjackActions.RoundEndAction?.SetGamemode(bj);
+                    blackjackActions.DrawAction?.SetGamemode(bj);
+                    blackjackActions.TickAction?.SetGamemode(bj);
+                    break;
+            }
+        } 
         
         public virtual Coroutine Flip(bool show)
         {

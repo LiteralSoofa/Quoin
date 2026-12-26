@@ -1,12 +1,17 @@
+using Gamemodes;
 using UnityEngine;
 
 namespace CardActions.Blackjack
 {
     public abstract class BlackjackAction : MonoBehaviour, ICardAction
     {
-        public virtual void Invoke()
+        protected BlackjackGamemode gamemode;
+        
+        public abstract void Invoke();
+
+        public void SetGamemode(BlackjackGamemode bj)
         {
-            throw new System.NotImplementedException();
+            gamemode = bj;
         }
     }
 }

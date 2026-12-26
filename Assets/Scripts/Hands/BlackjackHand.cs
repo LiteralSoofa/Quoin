@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using Cards;
+using Gamemodes;
 using TMPro;
 using UnityEngine;
 using Random = System.Random;
@@ -11,11 +12,18 @@ namespace Hands
     public class BlackjackHand : MonoBehaviour, IHand
     {
         private const float MOVE_DURATION = .5f;
-        [SerializeField] private TextMeshPro textMesh;
+        
         
         public readonly List<Card> cards = new();
-        public Random RNG { get; set; }
+        
+        
+        [SerializeField] private TextMeshPro textMesh;
 
+
+        public Random RNG => Gamemode.RNG;
+        public BlackjackGamemode Gamemode { get; set; }
+
+        
         private void Awake()
         {
             textMesh.text = $"Hand: {CalculateValue()}";
@@ -48,7 +56,7 @@ namespace Hands
 
             if (aceNum != 0)
             {
-                int remaining = 21 - value;
+                int remaining = Gamemode.TargetScore - value;
 
                 if (remaining >= 10 + aceNum)
                 {
