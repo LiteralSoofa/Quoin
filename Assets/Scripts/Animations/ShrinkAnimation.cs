@@ -5,7 +5,7 @@ namespace Animations
 {
     public class ShrinkAnimation : AnimationComponent
     {
-        protected override IEnumerator Animation_Implementation(float duration)
+        protected override IEnumerator Animation_Implementation()
         {
             float elapsed = 0;
             Vector3 originalScale = transform.localScale;

@@ -2,7 +2,7 @@ namespace CardActions.Blackjack
 {
     public class GamemakerDrawAction : BlackjackAction
     {
-        private const int MIN_SCORE = 21;
+        private const int MIN_SCORE = 22;
         private const int MAX_SCORE = 42;
         
         

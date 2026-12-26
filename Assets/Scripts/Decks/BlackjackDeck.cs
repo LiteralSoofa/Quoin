@@ -25,8 +25,8 @@ namespace Decks
         
         public event Action DeckEmptied;
         
-        
-        private void Awake()
+
+        public void Initialize()
         {
             for (int i = 0; i < 52; i++)
             {

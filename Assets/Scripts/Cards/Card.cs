@@ -1,8 +1,10 @@
 using System;
 using System.Collections;
+using Animations;
 using CardActions.Blackjack;
 using Enums;
 using Gamemodes;
+
 using UnityEngine;
 using Utils;
 
@@ -53,6 +55,7 @@ namespace Cards
         public virtual bool IsFaceCard { get; set; }
         public virtual bool IsShown { get; set; }
         public virtual string Description => description;
+        public AnimationComponent ActionAnimation { get; private set; }
         
         #endregion
 
@@ -61,6 +64,12 @@ namespace Cards
         public event Action<bool> Flipped;
 
         #endregion
+
+
+        private void Awake()
+        {
+            ActionAnimation = gameObject.AddComponent<CardActionAnimation>();
+        }
 
         public void SetupCardActions(IGamemode gamemode)
         {
@@ -73,7 +82,16 @@ namespace Cards
                     blackjackActions.TickAction?.SetGamemode(bj);
                     break;
             }
-        } 
+        }
+
+        public void TryCallDrawAction()
+        {
+            if (blackjackActions.DrawAction)
+            {
+                ActionAnimation.Play();
+                blackjackActions.DrawAction.Invoke();
+            }
+        }
         
         public virtual Coroutine Flip(bool show)
         {

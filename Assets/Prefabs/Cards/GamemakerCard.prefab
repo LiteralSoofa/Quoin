@@ -107,6 +107,7 @@ GameObject:
   - component: {fileID: 247808995678935061}
   - component: {fileID: 4330357729366353484}
   - component: {fileID: 3693795525886234173}
+  - component: {fileID: 3684090424897212856}
   m_Layer: 0
   m_Name: GamemakerCard
   m_TagString: Untagged
@@ -293,3 +294,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c68dfa2c98034234b6de362376b7f815, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardActions.Blackjack.GamemakerRoundStartAction
+--- !u!114 &3684090424897212856
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5965233921092326523}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a37b471feb7462888f2245c85cf3fb8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Animations.CardActionAnimation
+  duration: 1
+  shakeSpeed: 5
+  maxDegrees: 20

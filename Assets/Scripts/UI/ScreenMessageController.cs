@@ -27,9 +27,9 @@ namespace UI
 
         private IEnumerator Kill()
         {
-            popAnimation.Play(.3f);
+            popAnimation.Play();
             yield return new WaitForSeconds(Duration);
-            yield return shrinkAnimation.Play(.3f);
+            yield return shrinkAnimation.Play();
             gameObject.SetActive(false);
         }
     }

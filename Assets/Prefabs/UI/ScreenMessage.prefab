@@ -180,6 +180,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ad318d77ceb43e2a6813abfa34af2a6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Animations.PopAnimation
+  duration: 0.3
 --- !u!114 &-8844086225302080531
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -192,3 +193,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b15ee34747bc4536a0738331d8638bd2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Animations.ShrinkAnimation
+  duration: 0.3

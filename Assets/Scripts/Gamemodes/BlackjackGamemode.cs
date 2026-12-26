@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Animations;
 using Cards;
 using UnityEngine;
 using Decks;
@@ -67,6 +68,8 @@ namespace Gamemodes
             deck.Gamemode = this;
             hand.Gamemode = this;
             dealerHand.Gamemode = this;
+            
+            deck.Initialize();
             
             deck.DeckEmptied += OnDeckEmptied;
         }
@@ -172,7 +175,7 @@ namespace Gamemodes
 
             yield return trtHand.AddCard(cards[0]);
             yield return trtHand.cards[^1]?.Flip(showCard);
-            trtHand.cards[^1]?.blackjackActions.DrawAction?.Invoke();
+            trtHand.cards[^1]?.TryCallDrawAction();
             
             switch (State)
             {
@@ -226,7 +229,7 @@ namespace Gamemodes
                 ScreenMessageManager.PushMessage("BUSTED!", 3);
                 ending = EndType.Lose;
             }
-            else if (dealerScore > 21)
+            else if (dealerScore > TargetScore)
             {
                 ScreenMessageManager.PushMessage("YOU WON!!", 3);
                 ending = EndType.Win;

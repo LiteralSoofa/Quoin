@@ -5,7 +5,7 @@ namespace Animations
 {
     public class PopAnimation : AnimationComponent
     {
-        protected override IEnumerator Animation_Implementation(float duration)
+        protected override IEnumerator Animation_Implementation()
         {
             transform.localScale = Vector3.zero;
 
