@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using Animations;
+using CardActions;
 using CardActions.Blackjack;
 using Enums;
 using Gamemodes;
@@ -57,6 +58,10 @@ namespace Cards
         public virtual string Description => description;
         public AnimationComponent ActionAnimation { get; private set; }
         
+        public ICardAction RoundStartAction { get; set; }
+        public ICardAction RoundEndAction { get; set; }
+        public ICardAction DrawAction { get; set; } 
+        public ICardAction TickAction { get; set; }
         #endregion
 
         #region Events
@@ -70,27 +75,13 @@ namespace Cards
         {
             ActionAnimation = gameObject.AddComponent<CardActionAnimation>();
         }
-
-        public void SetupCardActions(IGamemode gamemode)
-        {
-            switch (gamemode)
-            {
-                case BlackjackGamemode bj:
-                    blackjackActions.RoundStartAction?.SetGamemode(bj);
-                    blackjackActions.RoundEndAction?.SetGamemode(bj);
-                    blackjackActions.DrawAction?.SetGamemode(bj);
-                    blackjackActions.TickAction?.SetGamemode(bj);
-                    break;
-            }
-        }
-
+        
         public void TryCallDrawAction()
         {
-            if (blackjackActions.DrawAction)
-            {
-                ActionAnimation.Play();
-                blackjackActions.DrawAction.Invoke();
-            }
+            if (DrawAction == null) return;
+            
+            ActionAnimation.Play();
+            DrawAction.Invoke();
         }
         
         public virtual Coroutine Flip(bool show)

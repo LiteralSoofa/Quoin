@@ -18,6 +18,7 @@ namespace Decks
         [SerializeField] private DeckCardTypes cardTypes;
         [SerializeField] private GameObject testCardPrefab;
 
+        
         public Random RNG => Gamemode.RNG;
         public BlackjackGamemode Gamemode { get; set; }
         public int Count => cards.Count;
@@ -44,7 +45,7 @@ namespace Decks
             {
                 GameObject testCard =  Instantiate(testCardPrefab, transform);
                 Card c = testCard.GetComponent<Card>();
-                c.SetupCardActions(Gamemode);
+                Gamemode.SetupCardActions(c);
                 AddCard(c);
             }
         }

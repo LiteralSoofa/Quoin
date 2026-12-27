@@ -95,6 +95,21 @@ namespace Gamemodes
             if (State != GameState.None) return;
             StartCoroutine(StandRoutine());
         }
+
+        public void SetupCardActions(Card card)
+        {
+            card.blackjackActions.RoundStartAction?.SetGamemode(this);
+            card.RoundStartAction = card.blackjackActions.RoundStartAction;
+                    
+            card.blackjackActions.RoundEndAction?.SetGamemode(this);
+            card.RoundEndAction = card.blackjackActions.RoundEndAction;
+                    
+            card.blackjackActions.DrawAction?.SetGamemode(this);
+            card.DrawAction = card.blackjackActions.DrawAction;
+                    
+            card.blackjackActions.TickAction?.SetGamemode(this);
+            card.TickAction = card.blackjackActions.TickAction;
+        }
         
         public IEnumerator StandRoutine()
         {
